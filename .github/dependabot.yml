@@ -8,6 +8,11 @@ updates:
     labels:
       - dependencies
       - security
+    # One weekly PR for minor and patch releases; a major comes alone so it gets its own review.
+    groups:
+      npm:
+        patterns: ['*']
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: "/"
@@ -17,3 +22,6 @@ updates:
     labels:
       - dependencies
       - ci
+    groups:
+      github-actions:
+        patterns: ['*']
